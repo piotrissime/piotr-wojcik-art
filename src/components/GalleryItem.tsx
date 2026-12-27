@@ -1,6 +1,11 @@
 import { Item } from "react-photoswipe-gallery";
 import classes from "./GalleryItem.module.css";
 import OptimizedPicture from "./OptimizedPicture";
+import {
+  getLightboxSources,
+  preloadImage,
+  type OptimizedImages,
+} from "../utils/lightboxImages";
 
 export interface GalleryItemProps {
   alt: string;
@@ -14,16 +19,8 @@ export interface GalleryItemProps {
   price?: number;
   title?: string;
   buyLink?: string;
-  optimizedImagesThumbnail: {
-    avif: string;
-    webp: string;
-    jpeg: string;
-  };
-  optimizedImagesFull: {
-    avif: string;
-    webp: string;
-    jpeg: string;
-  };
+  optimizedImagesThumbnail: OptimizedImages;
+  optimizedImagesFull: OptimizedImages;
 }
 
 export default function GalleryItem({
@@ -55,7 +52,20 @@ export default function GalleryItem({
         thumbnail={optimizedImagesThumbnail.jpeg}
       >
         {({ ref, open }) => (
-          <div className={classes["image-container"]} ref={ref} onClick={open}>
+          <div
+            className={classes["image-container"]}
+            ref={ref}
+            onClick={open}
+            // Fires on mouse hover, and on first contact for touch screens
+            onPointerEnter={() =>
+              preloadImage(
+                getLightboxSources(
+                  optimizedImagesThumbnail,
+                  optimizedImagesFull
+                ).full
+              )
+            }
+          >
             <OptimizedPicture
               optimizedImages={optimizedImagesThumbnail}
               alt={alt}
