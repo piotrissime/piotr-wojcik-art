@@ -1,83 +1,91 @@
 @import "tailwindcss";
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  --primary-foreground: 0 0% 98%;
-}
-
-ul {
-  padding-left: 0;
-}
-
-body {
-  background: white;
-  color: black;
-  margin: 0;
-}
-
-a {
-  text-decoration: none;
-  /* color: black; */
-}
-
-li {
-  list-style: none;
-}
-
-svg {
-  width: 20px;
-}
-
-/* TODO: check why I did that... */
-/* svg path {
-  fill: white;
-} */
-
-/* Typography */
-body {
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji", Segoe UI Symbol, "Noto Color Emoji";
-}
-
-p {
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji", Segoe UI Symbol, "Noto Color Emoji";
-  /* color: rgb(115, 115, 115); */
-}
-
 @theme {
+  --font-serif: "Playfair Display Variable", Georgia, serif;
+
   --color-background: hsl(0 0% 98%);
   --color-foreground: hsl(0 0% 8%);
   --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(0 0% 8%);
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(0 0% 8%);
   --color-primary: hsl(0 0% 8%);
   --color-primary-foreground: hsl(0 0% 98%);
-  --color-primary-foreground-90: hsl(var(--primary-foreground) / 0.9);
-  --color-secondary: hsl(0 0% 92%);
-  --color-secondary-foreground: hsl(0 0% 8%);
-  --color-muted: hsl(0 0% 90%);
-  --color-muted-foreground: hsl(0 0% 45%);
+  --color-muted-foreground: hsl(0 0% 40%);
   --color-accent: hsl(0 0% 15%);
   --color-accent-foreground: hsl(0 0% 98%);
-  --color-destructive: hsl(0 72% 51%);
-  --color-destructive-foreground: hsl(0 0% 98%);
   --color-border: hsl(0 0% 88%);
-  --color-input: hsl(0 0% 88%);
   --color-ring: hsl(0 0% 25%);
 }
 
-main {
-  margin-top: 6rem;
+@layer base {
+  body {
+    background: white;
+    color: black;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
-button {
-  cursor: pointer;
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 2rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+
+  .btn-dark {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .btn-dark:hover {
+    background: hsl(0 0% 28%);
+  }
+
+  .btn-light {
+    background: var(--color-primary-foreground);
+    color: var(--color-primary);
+  }
+
+  .btn-light:hover {
+    background: hsl(0 0% 85%);
+  }
+
+  /* For dark backgrounds */
+  .btn-outline {
+    border-color: hsl(0 0% 98% / 0.6);
+    background: hsl(0 0% 8% / 0.35);
+    color: var(--color-primary-foreground);
+  }
+
+  .btn-outline:hover {
+    background: hsl(0 0% 98% / 0.2);
+  }
 }

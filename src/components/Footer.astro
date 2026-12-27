@@ -1,1 +1,24 @@
-<p>Footer</p>
+---
+import SocialLinks from "./SocialLinks.astro";
+import { NAV_LINKS } from "../utils/links";
+---
+
+<footer class="mt-auto border-t border-border bg-background">
+  <div
+    class="container mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground"
+  >
+    <p>© {new Date().getFullYear()} Piotr Wojcik</p>
+    <nav aria-label="Pied de page" class="flex gap-6">
+      {
+        NAV_LINKS.map(({ label, href }) => (
+          <a href={href} class="py-2 hover:text-foreground transition-colors">
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="flex items-center">
+      <SocialLinks />
+    </div>
+  </div>
+</footer>

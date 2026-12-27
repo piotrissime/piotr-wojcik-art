@@ -1,15 +1,30 @@
+/*
+ * Works are shown whole, in rows of equal height. Each item gets a width
+ * proportional to its image (--ratio is width / height), then the items of a
+ * row grow in the same proportion to fill it.
+ */
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  justify-content: center;
-  gap: 40px;
-  margin-top: 20px;
-  margin-bottom: 70px;
-  /* Throwing random styles */
-  padding-left: 1rem;
-  padding-right: 1rem;
-  margin-left: auto;
-  margin-right: auto;
-  /* I don't know why, 100 looks good? */
+  --row-height: 300px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 32px;
   max-width: 100rem;
+  margin: 40px auto 96px;
+  padding: 0 1rem;
+}
+
+/* Fills the end of the last row, so its items keep their normal size. */
+.gallery::after {
+  content: "";
+  flex-grow: 100000;
+}
+
+@media (max-width: 640px) {
+  .gallery {
+    flex-direction: column;
+  }
+
+  .gallery::after {
+    content: none;
+  }
 }

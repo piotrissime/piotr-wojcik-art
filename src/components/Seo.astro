@@ -1,26 +1,24 @@
 ---
-import defaultOgImage from "/public/og-image.jpg"
 interface Props {
   title: string;
-  description?: string;
-  image?: any;
-  url?: string;
+  description: string;
+  noIndex?: boolean;
 }
 
-const {
-  title,
-  description = "Peintures · Gravures · Dessins",
-  // Default OG image
-  image = defaultOgImage.src,
-  url = Astro.url.href,
-} = Astro.props;
+const { title, description, noIndex = false } = Astro.props;
+// Share previews only work with absolute URLs.
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL("/og-image.jpg", Astro.site).href;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
+{noIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Piotr Wojcik" />
+<meta property="og:locale" content="fr_FR" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={image} />

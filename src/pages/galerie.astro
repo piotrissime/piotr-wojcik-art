@@ -1,58 +1,64 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import ChevronUpIcon from "../assets/icons/chevron-up.svg";
 import GalleryComponent from "../components/GalleryComponent";
-import { optimizeImages } from "../utils/imageOptimization";
-import { Header } from "../components/Header";
-const pathname = new URL(Astro.request.url).pathname;
-const currentPath = pathname.slice(1); // remove the first "/"
+import Layout from "../layouts/Layout.astro";
+import { getGalleryImages } from "../utils/galleryImages";
 
-const images = await Astro.glob("./galleryItems/*.md");
-const optimizedImages = await optimizeImages(images);
+const images = await getGalleryImages();
 ---
 
-<Layout title="Galerie | Piotr Wojcik">
-  <Header client:load currentPath={currentPath} />
-  <main>
-    <div class="max-w-3xl mx-auto text-center space-y-4 mb-16 animate-fade-in">
-      <h1 class="text-5xl font-serif font-bold text-foreground">Galerie</h1>
+<Layout
+  title="Galerie | Piotr Wojcik"
+  description="La galerie de Piotr Wojcik : peintures en noir et blanc, peintures en couleur et gravures. Animaux, scènes rurales et paysages."
+>
+  <main class="pt-28">
+    <div class="max-w-3xl mx-auto px-4 text-center space-y-4">
+      <h1 class="text-5xl font-bold text-foreground">Galerie</h1>
       <p class="text-lg text-muted-foreground">
         Découvrez mes peintures : animaux, scènes rurales et créations inspirées.
       </p>
     </div>
 
-    <GalleryComponent images={optimizedImages} client:load />
+    <GalleryComponent images={images} client:load />
   </main>
-  <div class="scroll-to-top">
-    <img src="/assets/icons/chevron-up.svg" alt="Retour en haut de page" />
-  </div>
+
+  <button
+    type="button"
+    class="scroll-to-top"
+    aria-label="Retour en haut de page"
+  >
+    <ChevronUpIcon width="44" height="44" aria-hidden="true" />
+  </button>
 </Layout>
 
-<script src="../scripts/gallery.js"></script>
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".scroll-to-top")!;
+
+  const updateVisibility = () =>
+    button.classList.toggle("scroll-to-top_active", window.scrollY > 100);
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  updateVisibility();
+
+  button.addEventListener("click", () => window.scrollTo({ top: 0 }));
+</script>
 
 <style>
-  main {
-    padding: 0 16px;
-  }
- 
-
   .scroll-to-top {
     position: fixed;
     right: 2rem;
+    bottom: 0;
     background-color: white;
     border-radius: 5px;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    pointer-events: none;
-    transition: all 0.4s;
-    opacity: 0;
-    bottom: 0rem;
     box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    /* Also keeps the button out of keyboard navigation */
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.4s;
   }
   .scroll-to-top_active {
+    visibility: visible;
     opacity: 1;
-    pointer-events: auto;
     bottom: 2rem;
   }
   .scroll-to-top_active:hover {
@@ -60,8 +66,5 @@ const optimizedImages = await optimizeImages(images);
   }
   .scroll-to-top_active:active {
     transform: scale(0.9);
-  }
-  .scroll-to-top img {
-    pointer-events: none;
   }
 </style>

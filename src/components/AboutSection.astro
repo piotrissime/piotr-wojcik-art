@@ -10,7 +10,7 @@ import paysage3Jpg from "../assets/images/paysage3.jpg";
 <section class="py-24 bg-card">
   <div class="container mx-auto px-4">
     <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-      <div class="space-y-6 animate-fade-in">
+      <div class="space-y-6">
         <h2 class="text-4xl font-serif font-bold text-foreground">
           Une passion pour l'animal
         </h2>
@@ -31,13 +31,20 @@ import paysage3Jpg from "../assets/images/paysage3.jpg";
       </div>
 
       <div
-        class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-2xl animate-fade-in-scale"
+        class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-lg"
       >
-        <img
-          src={taurillonJpg.src}
-          alt="Taurillon"
-          class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-        />
+        <picture>
+          <source srcset={taurillonAvif.src} type="image/avif" />
+          <source srcset={taurillonWebP.src} type="image/webp" />
+          <img
+            src={taurillonJpg.src}
+            alt="Taurillon"
+            width={taurillonJpg.width}
+            height={taurillonJpg.height}
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </picture>
       </div>
     </div>
 
@@ -45,16 +52,23 @@ import paysage3Jpg from "../assets/images/paysage3.jpg";
       class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto mt-24"
     >
       <div
-        class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-2xl order-2 md:order-1 animate-fade-in-scale"
+        class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-lg order-2 md:order-1"
       >
-        <img
-          src={paysage3Jpg.src}
-          alt="Paysage industriel"
-          class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-        />
+        <picture>
+          <source srcset={paysage3Avif.src} type="image/avif" />
+          <source srcset={paysage3WebP.src} type="image/webp" />
+          <img
+            src={paysage3Jpg.src}
+            alt="Paysage industriel"
+            width={paysage3Jpg.width}
+            height={paysage3Jpg.height}
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </picture>
       </div>
 
-      <div class="space-y-6 order-1 md:order-2 animate-fade-in">
+      <div class="space-y-6 order-1 md:order-2">
         <h2 class="text-4xl font-serif font-bold text-foreground">
           L'héritage silésien
         </h2>

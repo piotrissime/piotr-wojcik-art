@@ -8,7 +8,7 @@ public_folder: "src/assets/images" # The src attribute for uploaded media
 collections:
   - name: "galleryImages" # Used in routes, e.g., /admin/collections/blog
     label: "Images de la galerie" # Used in the UI
-    folder: "src/pages/galleryItems" # The path to the folder where the documents are stored
+    folder: "src/content/galleryItems" # The path to the folder where the documents are stored
     create: true # Allow users to create new documents in this collection
     slug: "{{year}}-{{month}}-{{day}}-{{hour}}-{{minute}}-{{name}}" # Filename template, e.g., YYYY-MM-DD-title.md
     fields: # The fields for each document, usually in front matter

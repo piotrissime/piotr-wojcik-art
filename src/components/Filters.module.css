@@ -2,15 +2,16 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 25px;
+  gap: 12px;
   margin-top: 40px;
+  padding: 0 1rem;
 }
 
 .filter-button {
   border: 1px solid #c9c9c9;
   background: transparent;
   color: black;
-  padding: 4px 12px;
+  padding: 8px 14px;
   border-radius: 6px;
 }
 
