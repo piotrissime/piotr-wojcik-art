@@ -18,10 +18,10 @@ export default function OptimizedPicture({
   return (
     <picture>
       <source srcSet={optimizedImages.avif} type="image/avif" />
-      <source srcSet={optimizedImages.webp} type="image/webp" />
-      <source srcSet={optimizedImages.jpeg} type="image/jpeg" />
       <img
-        src={optimizedImages.jpeg}
+        // Lets lightboxImages.ts find which format the browser chose
+        data-work
+        src={optimizedImages.webp}
         alt={alt}
         width={width}
         height={height}

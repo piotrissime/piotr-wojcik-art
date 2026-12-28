@@ -19,11 +19,11 @@ export default function GalleryComponent({ images }: GalleryProps) {
   const filteredImages =
     filter === "tous" ? images : images.filter(({ type }) => type === filter);
 
-  // Items are declared with their JPEG; swap in the format shown in the grid.
+  // Items are declared with their WebP; swap in the format shown in the grid.
   // The preview is then already downloaded, and the large image is lighter.
   const applyDisplayedFormat = (pswp: PhotoSwipe) => {
     pswp.addFilter("itemData", (itemData) => {
-      const image = images.find(({ full }) => full.jpeg === itemData.src);
+      const image = images.find(({ full }) => full.webp === itemData.src);
       if (!image) return itemData;
 
       const { preview, full } = getLightboxSources(image.thumbnail, image.full);

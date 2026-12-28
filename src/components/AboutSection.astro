@@ -1,10 +1,7 @@
 ---
-import taurillonAvif from "../assets/images/taurillon.avif";
-import taurillonWebP from "../assets/images/taurillon.webp";
-import taurillonJpg from "../assets/images/taurillon.jpg";
-import paysage3Avif from "../assets/images/paysage3.avif";
-import paysage3WebP from "../assets/images/paysage3.webp";
-import paysage3Jpg from "../assets/images/paysage3.jpg";
+import { Picture } from "astro:assets";
+import taurillon from "../assets/images/taurillon.jpg";
+import paysage from "../assets/images/paysage3.jpg";
 ---
 
 <section class="py-24 bg-card">
@@ -33,18 +30,13 @@ import paysage3Jpg from "../assets/images/paysage3.jpg";
       <div
         class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-lg"
       >
-        <picture>
-          <source srcset={taurillonAvif.src} type="image/avif" />
-          <source srcset={taurillonWebP.src} type="image/webp" />
-          <img
-            src={taurillonJpg.src}
-            alt="Taurillon"
-            width={taurillonJpg.width}
-            height={taurillonJpg.height}
-            loading="lazy"
-            class="w-full h-full object-cover"
-          />
-        </picture>
+        <Picture
+          src={taurillon}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          alt="Taurillon"
+          class="w-full h-full object-cover"
+        />
       </div>
     </div>
 
@@ -54,18 +46,13 @@ import paysage3Jpg from "../assets/images/paysage3.jpg";
       <div
         class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-lg order-2 md:order-1"
       >
-        <picture>
-          <source srcset={paysage3Avif.src} type="image/avif" />
-          <source srcset={paysage3WebP.src} type="image/webp" />
-          <img
-            src={paysage3Jpg.src}
-            alt="Paysage industriel"
-            width={paysage3Jpg.width}
-            height={paysage3Jpg.height}
-            loading="lazy"
-            class="w-full h-full object-cover"
-          />
-        </picture>
+        <Picture
+          src={paysage}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          alt="Paysage industriel"
+          class="w-full h-full object-cover"
+        />
       </div>
 
       <div class="space-y-6 order-1 md:order-2">

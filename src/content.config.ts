@@ -21,17 +21,22 @@ const galleryItems = defineCollection({
     // Keep the file name as is: it starts with the date, which sets the order.
     generateId: ({ entry }) => entry.replace(/\.md$/, ""),
   }),
-  schema: z.object({
-    imgSrc: z.string(),
-    type: z.string(),
-    alt: z.coerce.string(),
-    title: optionalText,
-    artWidth: optionalNumber,
-    artHeight: optionalNumber,
-    unit: optionalText,
-    price: optionalNumber,
-    buyLink: optionalText,
-  }),
+  schema: ({ image }) =>
+    z.object({
+      // The CMS saves "src/assets/...": Astro needs the leading slash to find it.
+      imgSrc: z
+        .string()
+        .transform((path) => `/${path}`)
+        .pipe(image()),
+      type: z.string(),
+      alt: z.coerce.string(),
+      title: optionalText,
+      artWidth: optionalNumber,
+      artHeight: optionalNumber,
+      unit: optionalText,
+      price: optionalNumber,
+      buyLink: optionalText,
+    }),
 });
 
 export const collections = { galleryItems };

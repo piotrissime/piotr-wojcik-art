@@ -1,4 +1,4 @@
-export type ImageFormat = "avif" | "webp" | "jpeg";
+export type ImageFormat = "avif" | "webp";
 export type OptimizedImages = Record<ImageFormat, string>;
 
 let displayedFormat: ImageFormat | undefined;
@@ -6,22 +6,17 @@ let displayedFormat: ImageFormat | undefined;
 // Keeps preloaded images alive, so the lightbox reuses them without a new request.
 const preloadedImages = new Map<string, HTMLImageElement>();
 
-/** Finds which <picture> format this browser uses, from any image it has chosen. */
+/** Finds which format this browser uses, from any work already displayed. */
 export function getDisplayedFormat(): ImageFormat {
   if (displayedFormat) return displayedFormat;
 
   const image = Array.from(
-    document.querySelectorAll<HTMLImageElement>("picture img")
+    document.querySelectorAll<HTMLImageElement>("img[data-work]")
   ).find(({ currentSrc }) => currentSrc);
-  if (!image) return "jpeg";
+  if (!image) return "webp";
 
-  const source = Array.from(
-    image.parentElement!.querySelectorAll("source")
-  ).find(
-    ({ srcset }) => new URL(srcset, document.baseURI).href === image.currentSrc
-  );
-  displayedFormat = (source?.type.replace("image/", "") ??
-    "jpeg") as ImageFormat;
+  // OptimizedPicture puts the WebP in src, for browsers that can't show AVIF.
+  displayedFormat = image.currentSrc === image.src ? "webp" : "avif";
   return displayedFormat;
 }
 

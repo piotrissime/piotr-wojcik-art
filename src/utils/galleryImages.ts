@@ -22,11 +22,6 @@ export interface GalleryImage {
 
 const FULL_MAX_WIDTH = 1600;
 
-const imageModules = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/images/**/*.{jpg,jpeg,png,gif,webp}",
-  { eager: true }
-);
-
 /** Works share a row height, so wide ones are displayed larger and need more pixels. */
 function getThumbnailWidth({ width, height }: ImageMetadata) {
   return Math.min(width, Math.max(600, Math.round((450 * width) / height)));
@@ -36,12 +31,12 @@ async function optimize(
   src: ImageMetadata,
   width: number
 ): Promise<OptimizedImages> {
-  const [avif, webp, jpeg] = await Promise.all(
-    (["avif", "webp", "jpeg"] as const).map((format) =>
+  const [avif, webp] = await Promise.all(
+    (["avif", "webp"] as const).map((format) =>
       getImage({ src, format, width })
     )
   );
-  return { avif: avif.src, webp: webp.src, jpeg: jpeg.src };
+  return { avif: avif.src, webp: webp.src };
 }
 
 /** Returns the works with their optimized images, from latest to oldest. */
@@ -50,14 +45,9 @@ export async function getGalleryImages(limit?: number): Promise<GalleryImage[]> 
     a.id < b.id ? 1 : -1
   );
 
-  const images = await Promise.all(
+  return Promise.all(
     entries.slice(0, limit).map(async ({ id, data }) => {
-      const { imgSrc, ...details } = data;
-      const source = imageModules[`/${imgSrc}`]?.default;
-      if (!source) {
-        console.warn(`Image not found for ${id}: ${imgSrc}`);
-        return undefined;
-      }
+      const { imgSrc: source, ...details } = data;
 
       return {
         id,
@@ -69,6 +59,4 @@ export async function getGalleryImages(limit?: number): Promise<GalleryImage[]> 
       };
     })
   );
-
-  return images.filter((image) => image !== undefined);
 }

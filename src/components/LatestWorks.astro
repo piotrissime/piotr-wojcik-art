@@ -18,13 +18,12 @@ const works = await getGalleryImages(6);
           <li class="flex flex-col">
             {/* Without JavaScript, the link simply opens the large image. */}
             <a
-              href={full.jpeg}
+              href={full.webp}
               class="picture relative block aspect-square"
               aria-haspopup="dialog"
               data-pswp-width={width}
               data-pswp-height={height}
               data-avif={full.avif}
-              data-webp={full.webp}
             >
               <OptimizedPicture
                 optimizedImages={thumbnail}
@@ -50,10 +49,8 @@ const works = await getGalleryImages(6);
   import { getDisplayedFormat, preloadImage } from "../utils/lightboxImages";
 
   /** The large image, in the format this browser displays on the page. */
-  const getFullImage = (link: HTMLAnchorElement) => {
-    const format = getDisplayedFormat();
-    return (format !== "jpeg" && link.dataset[format]) || link.href;
-  };
+  const getFullImage = (link: HTMLAnchorElement) =>
+    (getDisplayedFormat() === "avif" && link.dataset.avif) || link.href;
 
   const lightbox = new PhotoSwipeLightbox({
     gallery: "#latest-works-list",

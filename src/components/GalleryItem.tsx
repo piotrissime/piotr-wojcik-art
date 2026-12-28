@@ -25,10 +25,10 @@ export default function GalleryItem({ image, index }: GalleryItemProps) {
       style={{ "--ratio": width / height } as CSSProperties}
     >
       <Item<HTMLButtonElement>
-        original={full.jpeg}
+        original={full.webp}
         width={width}
         height={height}
-        thumbnail={thumbnail.jpeg}
+        thumbnail={thumbnail.webp}
         alt={alt}
       >
         {({ ref, open }) => (
