@@ -9,7 +9,7 @@ import {
 export interface WorkSummary {
   id: string;
   name: string;
-  /** Dimensions and price, when known */
+  /** Dimensions, and price or “Vendu”, when known */
   details: string;
   image: string;
 }

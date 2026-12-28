@@ -60,6 +60,14 @@ collections:
           required: false,
         }
       - {
+          label: "Œuvre vendue",
+          name: "sold",
+          widget: "boolean",
+          required: false,
+          default: false,
+          hint: "Dans la galerie, « Vendu » remplace le prix, et le lien Etsy ou de contact n’est plus affiché.",
+        }
+      - {
           label: "Titre de l’œuvre.",
           name: "title",
           widget: "string",
