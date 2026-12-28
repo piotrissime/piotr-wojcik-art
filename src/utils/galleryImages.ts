@@ -12,6 +12,7 @@ export interface GalleryImage {
   artHeight?: number;
   unit?: string;
   price?: number;
+  sold: boolean;
   buyLink?: string;
   /** Size of the original file, in pixels */
   width: number;

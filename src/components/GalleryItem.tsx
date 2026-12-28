@@ -13,13 +13,10 @@ interface GalleryItemProps {
 }
 
 export default function GalleryItem({ image, index }: GalleryItemProps) {
-  const { id, alt, title, buyLink } = image;
+  const { id, alt, title, sold, buyLink } = image;
   const { width, height, thumbnail, full } = image;
   const dimensions = formatDimensions(image);
   const price = formatPrice(image);
-  const inquiryLabel = price
-    ? "Demander cette œuvre"
-    : "Se renseigner sur cette œuvre";
 
   return (
     <article
@@ -60,10 +57,12 @@ export default function GalleryItem({ image, index }: GalleryItemProps) {
       {(dimensions || price) && (
         <div className={classes["dimensions-price"]}>
           {dimensions && <p className={classes.dimensions}>{dimensions}</p>}
-          {price && <p className={classes.price}>{price}</p>}
+          {price && (
+            <p className={sold ? classes.sold : classes.price}>{price}</p>
+          )}
         </div>
       )}
-      {buyLink ? (
+      {!sold && buyLink && (
         <a
           href={buyLink}
           target="_blank"
@@ -73,13 +72,14 @@ export default function GalleryItem({ image, index }: GalleryItemProps) {
         >
           Acheter sur Etsy
         </a>
-      ) : (
+      )}
+      {!sold && !buyLink && (
         <a
           href={getWorkInquiryUrl(id)}
-          aria-label={`${inquiryLabel} : ${title ?? alt}`}
-          className={price ? "btn btn-dark mt-3 w-full" : classes.inquiry}
+          aria-label={`Se renseigner sur cette œuvre : ${title ?? alt}`}
+          className={classes.inquiry}
         >
-          {inquiryLabel}
+          Se renseigner sur cette œuvre
         </a>
       )}
     </article>

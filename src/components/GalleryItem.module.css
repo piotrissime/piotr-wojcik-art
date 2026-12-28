@@ -41,9 +41,22 @@
   color: var(--color-muted-foreground);
 }
 
-.price {
+.price,
+.sold {
   color: var(--color-foreground);
   font-weight: 500;
+}
+
+/* The red dot that galleries stick next to sold works */
+.sold::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: hsl(4 62% 45%);
+  vertical-align: 1px;
 }
 
 .inquiry {

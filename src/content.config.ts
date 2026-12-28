@@ -35,6 +35,7 @@ const galleryItems = defineCollection({
       artHeight: optionalNumber,
       unit: optionalText,
       price: optionalNumber,
+      sold: z.boolean().default(false),
       buyLink: optionalText,
     }),
 });

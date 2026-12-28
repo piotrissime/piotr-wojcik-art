@@ -18,7 +18,9 @@ export function formatDimensions({ artWidth, artHeight, unit }: GalleryImage) {
   return `${artWidth} × ${artHeight} ${unit ?? ""}`.trim();
 }
 
-export function formatPrice({ price }: GalleryImage) {
+/** Sold works say so instead of showing their price. */
+export function formatPrice({ price, sold }: GalleryImage) {
+  if (sold) return "Vendu";
   if (!price) return undefined;
   return `${price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} €`;
 }
