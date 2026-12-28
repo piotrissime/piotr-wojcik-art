@@ -1,0 +1,109 @@
+---
+import MenuIcon from "../assets/icons/menu.svg";
+import CloseIcon from "../assets/icons/close.svg";
+import SocialLinks from "./SocialLinks.astro";
+import { NAV_LINKS } from "../utils/links";
+
+// The path ends with a slash or not depending on how the site is served.
+const withoutSlashes = (path: string) => path.replace(/^\/|\/$/g, "");
+const currentPath = withoutSlashes(Astro.url.pathname);
+
+const links = NAV_LINKS.map((link) => {
+  const isCurrent = withoutSlashes(link.href) === currentPath;
+  return {
+    ...link,
+    current: isCurrent ? ("page" as const) : undefined,
+    classes: [
+      "text-sm py-2 transition-colors",
+      isCurrent
+        ? "text-foreground font-medium underline underline-offset-8 decoration-1"
+        : "text-muted-foreground hover:text-foreground",
+    ],
+  };
+});
+---
+
+<header
+  class="fixed top-0 inset-x-0 z-50 bg-background/90 backdrop-blur-md border-b border-border"
+>
+  <div class="container mx-auto px-4 py-3">
+    <nav aria-label="Navigation principale">
+      <div class="flex items-center justify-between min-h-10">
+        <a href="/" class="text-xl font-serif font-semibold text-foreground">
+          Piotr Wojcik
+        </a>
+
+        <div class="hidden md:flex items-center gap-6">
+          {
+            links.map(({ label, href, current, classes }) => (
+              <a href={href} aria-current={current} class:list={classes}>
+                {label}
+              </a>
+            ))
+          }
+          <div class="flex items-center ml-2 pl-4 border-l border-border">
+            <SocialLinks />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="menu-button"
+          class="group md:hidden p-3 -mr-3 rounded"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Menu"
+        >
+          <MenuIcon
+            width="20"
+            height="20"
+            aria-hidden="true"
+            class="group-aria-expanded:hidden"
+          />
+          <CloseIcon
+            width="20"
+            height="20"
+            aria-hidden="true"
+            class="hidden group-aria-expanded:block"
+          />
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="md:hidden pt-3 mt-3 border-t border-border flex flex-col gap-2"
+        hidden
+      >
+        {
+          links.map(({ label, href, current, classes }) => (
+            <a href={href} aria-current={current} class:list={classes}>
+              {label}
+            </a>
+          ))
+        }
+        <div class="flex items-center pt-1 -ml-3">
+          <SocialLinks />
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#menu-button")!;
+  const menu = document.querySelector<HTMLElement>("#mobile-menu")!;
+
+  const setOpen = (isOpen: boolean) => {
+    menu.hidden = !isOpen;
+    button.setAttribute("aria-expanded", String(isOpen));
+  };
+
+  button.addEventListener("click", () => setOpen(Boolean(menu.hidden)));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+</script>

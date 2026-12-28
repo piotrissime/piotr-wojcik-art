@@ -14,10 +14,16 @@ const FILTERS = [
 
 export default function Filters({ filter, setFilter }: FiltersProps) {
   return (
-    <div className={classes["filter-options"]}>
+    <div
+      className={classes["filter-options"]}
+      role="group"
+      aria-label="Filtrer les œuvres"
+    >
       {FILTERS.map(({ label, value }) => (
         <button
           key={value}
+          type="button"
+          aria-pressed={filter === value}
           className={`${classes["filter-button"]} ${
             filter === value ? classes["filter-active"] : ""
           }`}

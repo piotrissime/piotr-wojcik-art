@@ -1,1 +1,100 @@
-<p>LatestWorks</p>
+---
+import "photoswipe/dist/photoswipe.css";
+import OptimizedPicture from "./OptimizedPicture";
+import { getGalleryImages } from "../utils/galleryImages";
+
+const works = await getGalleryImages(6);
+---
+
+<section class="py-24 bg-background" aria-labelledby="latest-works">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <h2 id="latest-works" class="text-4xl font-bold text-center mb-12">
+      Dernières œuvres
+    </h2>
+
+    <ul id="latest-works-list" class="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-10">
+      {
+        works.map(({ thumbnail, full, alt, title, width, height }) => (
+          <li class="flex flex-col">
+            {/* Without JavaScript, the link simply opens the large image. */}
+            <a
+              href={full.webp}
+              class="picture relative block aspect-square"
+              aria-haspopup="dialog"
+              data-pswp-width={width}
+              data-pswp-height={height}
+              data-avif={full.avif}
+            >
+              <OptimizedPicture
+                optimizedImages={thumbnail}
+                alt={alt}
+                width={width}
+                height={height}
+              />
+            </a>
+            {title && <p class="mt-3 text-center font-serif">{title}</p>}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="text-center mt-12">
+      <a href="/galerie/" class="btn btn-dark">Voir toute la galerie</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import PhotoSwipeLightbox from "photoswipe/lightbox";
+  import { getDisplayedFormat, preloadImage } from "../utils/lightboxImages";
+
+  /** The large image, in the format this browser displays on the page. */
+  const getFullImage = (link: HTMLAnchorElement) =>
+    (getDisplayedFormat() === "avif" && link.dataset.avif) || link.href;
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: "#latest-works-list",
+    children: "a",
+    // The lightbox itself is only downloaded when a work is opened.
+    pswpModule: () => import("photoswipe"),
+  });
+  lightbox.addFilter("domItemData", (itemData, _element, link) => ({
+    ...itemData,
+    src: getFullImage(link),
+  }));
+  lightbox.init();
+
+  document
+    .querySelectorAll<HTMLAnchorElement>("#latest-works-list a")
+    .forEach((link) =>
+      link.addEventListener("pointerenter", () =>
+        preloadImage(getFullImage(link))
+      )
+    );
+</script>
+
+<style>
+  .picture {
+    cursor: zoom-in;
+  }
+
+  /*
+   * Works are shown whole, resting on the same line. The image box matches the
+   * visible picture (no object-fit), so the lightbox zooms from the right place.
+   */
+  .picture :global(img) {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto auto 0;
+    transition: opacity 0.2s;
+  }
+
+  /* Same hover effect as in the gallery */
+  .picture:hover :global(img) {
+    opacity: 0.85;
+  }
+</style>

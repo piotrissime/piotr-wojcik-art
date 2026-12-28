@@ -1,16 +1,13 @@
 ---
-import taurillonAvif from "../assets/images/taurillon.avif";
-import taurillonWebP from "../assets/images/taurillon.webp";
-import taurillonJpg from "../assets/images/taurillon.jpg";
-import paysage3Avif from "../assets/images/paysage3.avif";
-import paysage3WebP from "../assets/images/paysage3.webp";
-import paysage3Jpg from "../assets/images/paysage3.jpg";
+import { Picture } from "astro:assets";
+import taurillon from "../assets/images/taurillon.jpg";
+import paysage from "../assets/images/paysage3.jpg";
 ---
 
 <section class="py-24 bg-card">
   <div class="container mx-auto px-4">
     <div class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-      <div class="space-y-6 animate-fade-in">
+      <div class="space-y-6">
         <h2 class="text-4xl font-serif font-bold text-foreground">
           Une passion pour l'animal
         </h2>
@@ -31,12 +28,14 @@ import paysage3Jpg from "../assets/images/paysage3.jpg";
       </div>
 
       <div
-        class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-2xl animate-fade-in-scale"
+        class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-lg"
       >
-        <img
-          src={taurillonJpg.src}
+        <Picture
+          src={taurillon}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
           alt="Taurillon"
-          class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+          class="w-full h-full object-cover"
         />
       </div>
     </div>
@@ -45,16 +44,18 @@ import paysage3Jpg from "../assets/images/paysage3.jpg";
       class="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto mt-24"
     >
       <div
-        class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-2xl order-2 md:order-1 animate-fade-in-scale"
+        class="relative aspect-[4/5] rounded-lg overflow-hidden shadow-lg order-2 md:order-1"
       >
-        <img
-          src={paysage3Jpg.src}
+        <Picture
+          src={paysage}
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
           alt="Paysage industriel"
-          class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+          class="w-full h-full object-cover"
         />
       </div>
 
-      <div class="space-y-6 order-1 md:order-2 animate-fade-in">
+      <div class="space-y-6 order-1 md:order-2">
         <h2 class="text-4xl font-serif font-bold text-foreground">
           L'héritage silésien
         </h2>

@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Page introuvable | Piotr Wojcik"
+  description="Cette page n'existe pas ou n'existe plus."
+  noIndex
+>
+  <main class="pt-48 pb-20 px-4 text-center space-y-8">
+    <h1 class="text-4xl font-bold">Page introuvable</h1>
+    <p class="text-lg text-muted-foreground">
+      Cette page n'existe pas ou n'existe plus.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/galerie/" class="btn btn-dark">Découvrir la galerie</a>
+      <a href="/" class="btn">Retour à l'accueil</a>
+    </div>
+  </main>
+</Layout>

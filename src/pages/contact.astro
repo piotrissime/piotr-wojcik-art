@@ -1,192 +1,197 @@
 ---
-import { Header } from "../components/Header";
 import Layout from "../layouts/Layout.astro";
-const pathname = new URL(Astro.request.url).pathname;
-const currentPath = pathname.slice(1); // remove the first "/"
+import { SHOP_URL } from "../utils/links";
+
+const labelClasses = "text-sm font-medium";
+const fieldClasses =
+  "w-full rounded-md border border-border bg-background px-3 py-2 mt-2 text-base placeholder:text-muted-foreground";
 ---
 
-<Layout title="Contact | Piotr Wojcik">
-  <Header client:load currentPath={currentPath} />
-  <main>
-    <section>
-      <div class="container mx-auto px-4">
-        <div class="max-w-2xl mx-auto">
-          <div class="text-center space-y-4 mb-12 animate-fade-in">
-            <h1 class="text-5xl font-serif font-bold text-foreground">
-              Contact
-            </h1>
-            <p class="text-lg text-muted-foreground">
-              Une question ou un projet ? N'hésitez pas à me contacter.
-            </p>
-          </div>
-
-          <div
-            class="card rounded-lg border bg-card text-card-foreground shadow-sm p-8 animate-fade-in-scale"
-          >
-            <form
-              name="contact"
-              action="/success/"
-              method="POST"
-              data-netlify="true"
-              class="space-y-6"
-            >
-              <div>
-                <label for="email" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Email</label>
-                <input
-                  id="email"
-                  type="email"
-                  placeholder="votre@email.com"
-                  name="email"
-                  class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-2"
-                  required
-                />
-              </div>
-              <div>
-                <label for="message" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Votre message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  placeholder="Décrivez votre projet ou posez votre question..."
-                  class="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 mt-2 min-h-[200px]"
-                  required></textarea>
-              </div>
-              <button
-                type="submit"
-                class="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
-              >
-                Envoyer
-              </button>
-            </form>
-          </div>
-        </div>
+<Layout
+  title="Contact | Piotr Wojcik"
+  description="Une question, une commande ou un projet de peinture ou de gravure ? Écrivez à Piotr Wojcik."
+>
+  <main class="pt-28 pb-20">
+    <div class="max-w-2xl mx-auto px-4">
+      <div class="text-center space-y-4 mb-12">
+        <h1 class="text-5xl font-bold text-foreground">Contact</h1>
+        <p class="text-lg text-muted-foreground">
+          Une œuvre vous plaît, vous avez un projet ou une question ?
+          Écrivez-moi, je vous répondrai par e-mail.
+        </p>
+        <p class="text-muted-foreground">
+          Vous pouvez aussi visiter ma <a
+            href={SHOP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="boutique Etsy (nouvel onglet)"
+            class="text-foreground underline underline-offset-4">boutique Etsy</a
+          >.
+        </p>
       </div>
-    </section>
+
+      <form
+        id="contact-form"
+        name="contact"
+        action="/success/"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="site-web"
+        class="space-y-6 rounded-lg border border-border bg-card shadow-sm p-6 sm:p-8"
+      >
+        {/* Filled in by the script below when the visitor comes from a work. */}
+        <input type="hidden" name="oeuvre" />
+        <input type="hidden" name="image-oeuvre" />
+        <div
+          id="chosen-work"
+          role="group"
+          aria-label="Œuvre choisie"
+          class="flex items-center gap-4 rounded-md border border-border bg-background p-3"
+          hidden
+        >
+          <img alt="" class="size-20 shrink-0 object-contain" />
+          <div class="min-w-0 flex-1">
+            <p class="text-sm text-muted-foreground">Œuvre choisie</p>
+            <p data-name class="font-serif text-lg leading-snug"></p>
+            <p data-details class="text-sm text-muted-foreground"></p>
+          </div>
+          <button
+            type="button"
+            aria-label="Retirer l'œuvre choisie"
+            class="shrink-0 py-3 text-sm underline underline-offset-4"
+          >
+            Retirer
+          </button>
+        </div>
+
+        {/* Trap for spam robots: Netlify rejects messages that fill it in. */}
+        <p class="hidden">
+          <label>
+            Ne remplissez pas ce champ :
+            <input name="site-web" tabindex="-1" autocomplete="off" />
+          </label>
+        </p>
+
+        <div>
+          <label for="nom" class={labelClasses}>Nom</label>
+          <input
+            id="nom"
+            type="text"
+            name="nom"
+            autocomplete="name"
+            class={fieldClasses}
+            required
+          />
+        </div>
+        <div>
+          <label for="email" class={labelClasses}>E-mail</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="votre@email.com"
+            class={fieldClasses}
+            required
+          />
+        </div>
+        <div>
+          <label for="demande" class={labelClasses}>Votre demande</label>
+          <select id="demande" name="demande" class={fieldClasses} required>
+            <option value="">Choisissez…</option>
+            <option value="achat">Acheter une œuvre</option>
+            <option value="sur-mesure">Commander une œuvre sur mesure</option>
+            <option value="question">Poser une autre question</option>
+          </select>
+        </div>
+        <div>
+          <label for="message" class={labelClasses}>Votre message</label>
+          <p
+            id="message-help"
+            class="mt-1 text-sm text-muted-foreground empty:hidden"
+          ></p>
+          <textarea
+            id="message"
+            name="message"
+            aria-describedby="message-help"
+            class:list={[fieldClasses, "min-h-[200px]"]}
+            required></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark w-full">Envoyer</button>
+        <p class="text-center text-sm text-muted-foreground">
+          Vos coordonnées servent uniquement à répondre à votre demande.
+        </p>
+      </form>
+    </div>
   </main>
 </Layout>
 
-<style>
-  .card {
-    border-color: rgb(224, 224, 224);
-  }
-  label, input, button, textarea {
-    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", Segoe UI Symbol, "Noto Color Emoji" !important;
+<script>
+  import type { WorkSummary } from "./oeuvres.json";
+
+  const form = document.querySelector<HTMLFormElement>("#contact-form")!;
+  const getField = <T extends Element>(name: string) =>
+    form.elements.namedItem(name) as unknown as T;
+
+  const requestType = getField<HTMLSelectElement>("demande");
+  const workField = getField<HTMLInputElement>("oeuvre");
+  const workImageField = getField<HTMLInputElement>("image-oeuvre");
+  const messageHelp = form.querySelector("#message-help")!;
+  const chosenWork = form.querySelector<HTMLElement>("#chosen-work")!;
+
+  const updateHelp = () => {
+    messageHelp.textContent =
+      requestType.value === "sur-mesure"
+        ? "Si possible, indiquez le sujet, le format, votre budget et la date souhaitée."
+        : "";
+  };
+
+  const removeWork = () => {
+    workField.value = "";
+    workImageField.value = "";
+    chosenWork.hidden = true;
+  };
+
+  const showWork = ({ id, name, details, image }: WorkSummary) => {
+    workField.value = [name, details, id].filter(Boolean).join(" · ");
+    workImageField.value = new URL(image, window.location.origin).href;
+
+    chosenWork.querySelector("img")!.src = image;
+    chosenWork.querySelector("[data-name]")!.textContent = name;
+    chosenWork.querySelector("[data-details]")!.textContent = details;
+    chosenWork.hidden = false;
+  };
+
+  const loadWork = async (id: string) => {
+    // Sent as is if the details can't be loaded: it is enough to find the work.
+    workField.value = id;
+
+    const response = await fetch("/oeuvres.json");
+    if (!response.ok) return;
+
+    const works: WorkSummary[] = await response.json();
+    const work = works.find((work) => work.id === id);
+    if (work) showWork(work);
+    else removeWork();
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const workId = params.get("oeuvre");
+
+  if (workId) {
+    requestType.value = "achat";
+    loadWork(workId).catch(console.error);
+  } else if (params.get("demande") === "sur-mesure") {
+    requestType.value = "sur-mesure";
   }
 
-  button {
-        -webkit-text-size-adjust: 100%;
-    tab-size: 4;
-    -webkit-tap-highlight-color: transparent;
-    --background: 0 0% 98%;
-    --foreground: 0 0% 8%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 8%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 8%;
-    --primary: 0 0% 8%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 92%;
-    --secondary-foreground: 0 0% 8%;
-    --muted: 0 0% 90%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 88%;
-    --input: 0 0% 88%;
-    --ring: 0 0% 25%;
-    --radius: .5rem;
-    --gallery-bg: 0 0% 98%;
-    --hero-overlay: 0 0% 8%;
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 5% / .92), hsl(0 0% 15% / .88));
-    --gradient-accent: linear-gradient(135deg, hsl(0 0% 15%), hsl(0 0% 25%));
-    --transition-smooth: all .4s cubic-bezier(.4, 0, .2, 1);
-    --tw-border-spacing-x: 0;
-    --tw-border-spacing-y: 0;
-    --tw-translate-x: 0;
-    --tw-translate-y: 0;
-    --tw-rotate: 0;
-    --tw-skew-x: 0;
-    --tw-skew-y: 0;
-    --tw-scale-x: 1;
-    --tw-scale-y: 1;
-    --tw-pan-x: ;
-    --tw-pan-y: ;
-    --tw-pinch-zoom: ;
-    --tw-scroll-snap-strictness: proximity;
-    --tw-gradient-from-position: ;
-    --tw-gradient-via-position: ;
-    --tw-gradient-to-position: ;
-    --tw-ordinal: ;
-    --tw-slashed-zero: ;
-    --tw-numeric-figure: ;
-    --tw-numeric-spacing: ;
-    --tw-numeric-fraction: ;
-    --tw-ring-inset: ;
-    --tw-ring-offset-width: 0px;
-    --tw-ring-color: rgb(59 130 246 / .5);
-    --tw-ring-offset-shadow: 0 0 #0000;
-    --tw-ring-shadow: 0 0 #0000;
-    --tw-shadow: 0 0 #0000;
-    --tw-shadow-colored: 0 0 #0000;
-    --tw-blur: ;
-    --tw-brightness: ;
-    --tw-contrast: ;
-    --tw-grayscale: ;
-    --tw-hue-rotate: ;
-    --tw-invert: ;
-    --tw-saturate: ;
-    --tw-sepia: ;
-    --tw-drop-shadow: ;
-    --tw-backdrop-blur: ;
-    --tw-backdrop-brightness: ;
-    --tw-backdrop-contrast: ;
-    --tw-backdrop-grayscale: ;
-    --tw-backdrop-hue-rotate: ;
-    --tw-backdrop-invert: ;
-    --tw-backdrop-opacity: ;
-    --tw-backdrop-saturate: ;
-    --tw-backdrop-sepia: ;
-    --tw-contain-size: ;
-    --tw-contain-layout: ;
-    --tw-contain-paint: ;
-    --tw-contain-style: ;
-    box-sizing: border-box;
-    border-width: 0;
-    border-style: solid;
-    border-color: hsl(var(--border));
-    font-family: inherit;
-    font-feature-settings: inherit;
-    font-variation-settings: inherit;
-    letter-spacing: inherit;
-    margin: 0;
-    text-transform: none;
-    -webkit-appearance: button;
-    background-image: none;
-    cursor: pointer;
-    display: inline-flex;
-    height: 2.5rem;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-    white-space: nowrap;
-    border-radius: calc(var(--radius) - 2px);
-    background-color: hsl(var(--accent));
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: .5rem;
-    padding-bottom: .5rem;
-    font-size: .875rem;
-    line-height: 1.25rem;
-    font-weight: 500;
-    color: hsl(var(--accent-foreground));
-    --tw-ring-offset-color: hsl(var(--background));
-    transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;
-    transition-timing-function: cubic-bezier(.4,0,.2,1);
-    transition-duration: .15s;
-    --tw-space-y-reverse: 0;
-    margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
-    margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
-  }
-</style>
+  updateHelp();
+  requestType.addEventListener("change", updateHelp);
+
+  chosenWork.querySelector("button")!.addEventListener("click", () => {
+    removeWork();
+    // Otherwise the work would come back when the page is reloaded.
+    window.history.replaceState(null, "", window.location.pathname);
+    requestType.focus();
+  });
+</script>

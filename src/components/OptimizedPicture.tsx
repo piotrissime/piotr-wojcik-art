@@ -1,26 +1,32 @@
+import type { OptimizedImages } from "../utils/lightboxImages";
+
 interface OptimizedPictureProps {
-  optimizedImages: {
-    avif: string;
-    webp: string;
-    jpeg: string;
-  };
+  optimizedImages: OptimizedImages;
   alt: string;
+  width: number;
+  height: number;
   loading?: "lazy" | "eager";
-  className?: string;
 }
 
 export default function OptimizedPicture({
   optimizedImages,
   alt,
+  width,
+  height,
   loading = "lazy",
-  className,
 }: OptimizedPictureProps) {
   return (
-    <picture className={className}>
+    <picture>
       <source srcSet={optimizedImages.avif} type="image/avif" />
-      <source srcSet={optimizedImages.webp} type="image/webp" />
-      <source srcSet={optimizedImages.jpeg} type="image/jpeg" />
-      <img src={optimizedImages.jpeg} alt={alt} loading={loading} />
+      <img
+        // Lets lightboxImages.ts find which format the browser chose
+        data-work
+        src={optimizedImages.webp}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+      />
     </picture>
   );
 }

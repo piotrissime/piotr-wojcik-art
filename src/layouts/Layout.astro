@@ -1,12 +1,18 @@
 ---
-import Seo from "../components/Seo.astro";
+import "@fontsource-variable/playfair-display/wght.css";
+import playfairLatin from "@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url";
 import "../styles/global.css";
-export interface Props {
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Seo from "../components/Seo.astro";
+
+interface Props {
   title: string;
+  description: string;
   noIndex?: boolean;
 }
 
-const { title, noIndex = false } = Astro.props as Props;
+const { title, description, noIndex } = Astro.props;
 ---
 
 <!doctype html>
@@ -14,18 +20,15 @@ const { title, noIndex = false } = Astro.props as Props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
     <meta name="generator" content={Astro.generator} />
-    <Seo title={title} />
-    <!-- Fonts-->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <Seo title={title} description={description} noIndex={noIndex} />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href={playfairLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <!-- <link rel="dns-prefetch" href="https://identity.netlify.com"> -->
-    {noIndex && <meta name="robots" content="noindex" />}
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -34,27 +37,30 @@ const { title, noIndex = false } = Astro.props as Props;
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Piotr Wojcik" />
     <link rel="manifest" href="/site.webmanifest" />
-    <script
-      async
-      src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
-  <body>
+  <body class="min-h-svh flex flex-col">
+    <Header />
     <slot />
-    <script>
-      declare global {
-        interface Window {
-          netlifyIdentity: any;
-        }
-      }
+    <Footer />
 
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on("init", (user: any) => {
-          if (!user) {
-            window.netlifyIdentity.on("login", () => {
-              document.location.href = "/admin/";
-            });
-          }
-        });
+    <script>
+      // Netlify's invite and password-reset emails link to the home page, with a
+      // token in the URL. Load its login widget only then: visitors don't need it.
+      const isLoginLink =
+        /(invite|recovery|confirmation|email_change|access)_token=|error=access_denied/.test(
+          window.location.hash
+        );
+
+      if (isLoginLink) {
+        const script = document.createElement("script");
+        script.src =
+          "https://identity.netlify.com/v1/netlify-identity-widget.js";
+        script.onload = () => {
+          (window as any).netlifyIdentity?.on("login", () => {
+            window.location.href = "/admin/";
+          });
+        };
+        document.head.append(script);
       }
     </script>
   </body>
