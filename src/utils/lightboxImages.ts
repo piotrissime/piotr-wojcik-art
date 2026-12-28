@@ -7,7 +7,7 @@ let displayedFormat: ImageFormat | undefined;
 const preloadedImages = new Map<string, HTMLImageElement>();
 
 /** Finds which <picture> format this browser uses, from any image it has chosen. */
-function getDisplayedFormat(): ImageFormat {
+export function getDisplayedFormat(): ImageFormat {
   if (displayedFormat) return displayedFormat;
 
   const image = Array.from(

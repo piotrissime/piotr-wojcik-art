@@ -1,6 +1,6 @@
 # Site audit fixes: what changed
 
-Branch `feat/site-audit-fixes`, December 2026, based on `main` with the lightbox work merged. Nothing is pushed or deployed.
+Branch `feat/site-audit-fixes`, December 2026, based on `main` with the lightbox work merged. The branch is pushed to GitHub; nothing is deployed to the live site.
 
 ## To check before merging
 
@@ -27,7 +27,7 @@ If an entry points to a missing image, the build now logs a warning and skips th
 
 - `favicon.svg`: 1.6 MB to 10 KB, same picture.
 - Hero photo: served as AVIF (157 KB) or WebP, with the 403 KB JPEG as a fallback.
-- The header no longer uses React, so the home and contact pages load none. The gallery still does.
+- The header no longer uses React, so the home and contact pages load none. The gallery still does. The home page lightbox uses PhotoSwipe directly, and downloads its main part only when a work is opened.
 - Netlify's login script loads only on `/admin/` and for invite, password-reset and similar email links.
 - The title font is hosted on the site instead of Google Fonts.
 - Dependencies updated within their current major versions: `pnpm audit --prod` went from 26 advisories to 0. Astro 7 and React 19 exist but were left for a separate change.
@@ -37,7 +37,7 @@ If an entry points to a missing image, the build now logs a warning and skips th
 ## Styling
 
 - **Headings** all use Playfair Display, with a true bold.
-- **Home page:** lighter hero with the text below Piotr's face and a solid main button; new "Dernières œuvres" (6 latest) and commission blocks; footer on every page.
+- **Home page:** lighter hero with the text below Piotr's face and a solid main button; new "Dernières œuvres" (6 latest, opening in a lightbox) and commission blocks; footer on every page.
 - **Gallery:** works are shown whole, in rows of equal height, still from latest to oldest. Dimensions are always on the left. Phones show one work per row.
 
 ## Choices made on the two open questions
