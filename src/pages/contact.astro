@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { SHOP_URL } from "../utils/links";
 
+const labelClasses = "text-sm font-medium";
 const fieldClasses =
   "w-full rounded-md border border-border bg-background px-3 py-2 mt-2 text-base placeholder:text-muted-foreground";
 ---
@@ -14,19 +16,75 @@ const fieldClasses =
       <div class="text-center space-y-4 mb-12">
         <h1 class="text-5xl font-bold text-foreground">Contact</h1>
         <p class="text-lg text-muted-foreground">
-          Une question ou un projet ? N'hésitez pas à me contacter.
+          Une œuvre vous plaît, vous avez un projet ou une question ?
+          Écrivez-moi, je vous répondrai par e-mail.
+        </p>
+        <p class="text-muted-foreground">
+          Vous pouvez aussi visiter ma <a
+            href={SHOP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="boutique Etsy (nouvel onglet)"
+            class="text-foreground underline underline-offset-4">boutique Etsy</a
+          >.
         </p>
       </div>
 
       <form
+        id="contact-form"
         name="contact"
         action="/success/"
         method="POST"
         data-netlify="true"
-        class="space-y-6 rounded-lg border border-border bg-card shadow-sm p-8"
+        netlify-honeypot="site-web"
+        class="space-y-6 rounded-lg border border-border bg-card shadow-sm p-6 sm:p-8"
       >
+        {/* Filled in by the script below when the visitor comes from a work. */}
+        <input type="hidden" name="oeuvre" />
+        <input type="hidden" name="image-oeuvre" />
+        <div
+          id="chosen-work"
+          role="group"
+          aria-label="Œuvre choisie"
+          class="flex items-center gap-4 rounded-md border border-border bg-background p-3"
+          hidden
+        >
+          <img alt="" class="size-20 shrink-0 object-contain" />
+          <div class="min-w-0 flex-1">
+            <p class="text-sm text-muted-foreground">Œuvre choisie</p>
+            <p data-name class="font-serif text-lg leading-snug"></p>
+            <p data-details class="text-sm text-muted-foreground"></p>
+          </div>
+          <button
+            type="button"
+            aria-label="Retirer l'œuvre choisie"
+            class="shrink-0 py-3 text-sm underline underline-offset-4"
+          >
+            Retirer
+          </button>
+        </div>
+
+        {/* Trap for spam robots: Netlify rejects messages that fill it in. */}
+        <p class="hidden">
+          <label>
+            Ne remplissez pas ce champ :
+            <input name="site-web" tabindex="-1" autocomplete="off" />
+          </label>
+        </p>
+
         <div>
-          <label for="email" class="text-sm font-medium">Email</label>
+          <label for="nom" class={labelClasses}>Nom</label>
+          <input
+            id="nom"
+            type="text"
+            name="nom"
+            autocomplete="name"
+            class={fieldClasses}
+            required
+          />
+        </div>
+        <div>
+          <label for="email" class={labelClasses}>E-mail</label>
           <input
             id="email"
             type="email"
@@ -38,16 +96,102 @@ const fieldClasses =
           />
         </div>
         <div>
-          <label for="message" class="text-sm font-medium">Votre message</label>
+          <label for="demande" class={labelClasses}>Votre demande</label>
+          <select id="demande" name="demande" class={fieldClasses} required>
+            <option value="">Choisissez…</option>
+            <option value="achat">Acheter une œuvre</option>
+            <option value="sur-mesure">Commander une œuvre sur mesure</option>
+            <option value="question">Poser une autre question</option>
+          </select>
+        </div>
+        <div>
+          <label for="message" class={labelClasses}>Votre message</label>
+          <p
+            id="message-help"
+            class="mt-1 text-sm text-muted-foreground empty:hidden"
+          ></p>
           <textarea
             id="message"
             name="message"
-            placeholder="Décrivez votre projet ou posez votre question..."
+            aria-describedby="message-help"
             class:list={[fieldClasses, "min-h-[200px]"]}
             required></textarea>
         </div>
         <button type="submit" class="btn btn-dark w-full">Envoyer</button>
+        <p class="text-center text-sm text-muted-foreground">
+          Vos coordonnées servent uniquement à répondre à votre demande.
+        </p>
       </form>
     </div>
   </main>
 </Layout>
+
+<script>
+  import type { WorkSummary } from "./oeuvres.json";
+
+  const form = document.querySelector<HTMLFormElement>("#contact-form")!;
+  const getField = <T extends Element>(name: string) =>
+    form.elements.namedItem(name) as unknown as T;
+
+  const requestType = getField<HTMLSelectElement>("demande");
+  const workField = getField<HTMLInputElement>("oeuvre");
+  const workImageField = getField<HTMLInputElement>("image-oeuvre");
+  const messageHelp = form.querySelector("#message-help")!;
+  const chosenWork = form.querySelector<HTMLElement>("#chosen-work")!;
+
+  const updateHelp = () => {
+    messageHelp.textContent =
+      requestType.value === "sur-mesure"
+        ? "Si possible, indiquez le sujet, le format, votre budget et la date souhaitée."
+        : "";
+  };
+
+  const removeWork = () => {
+    workField.value = "";
+    workImageField.value = "";
+    chosenWork.hidden = true;
+  };
+
+  const showWork = ({ id, name, details, image }: WorkSummary) => {
+    workField.value = [name, details, id].filter(Boolean).join(" · ");
+    workImageField.value = new URL(image, window.location.origin).href;
+
+    chosenWork.querySelector("img")!.src = image;
+    chosenWork.querySelector("[data-name]")!.textContent = name;
+    chosenWork.querySelector("[data-details]")!.textContent = details;
+    chosenWork.hidden = false;
+  };
+
+  const loadWork = async (id: string) => {
+    // Sent as is if the details can't be loaded: it is enough to find the work.
+    workField.value = id;
+
+    const response = await fetch("/oeuvres.json");
+    if (!response.ok) return;
+
+    const works: WorkSummary[] = await response.json();
+    const work = works.find((work) => work.id === id);
+    if (work) showWork(work);
+    else removeWork();
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const workId = params.get("oeuvre");
+
+  if (workId) {
+    requestType.value = "achat";
+    loadWork(workId).catch(console.error);
+  } else if (params.get("demande") === "sur-mesure") {
+    requestType.value = "sur-mesure";
+  }
+
+  updateHelp();
+  requestType.addEventListener("change", updateHelp);
+
+  chosenWork.querySelector("button")!.addEventListener("click", () => {
+    removeWork();
+    // Otherwise the work would come back when the page is reloaded.
+    window.history.replaceState(null, "", window.location.pathname);
+    requestType.focus();
+  });
+</script>

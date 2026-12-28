@@ -4,20 +4,22 @@ import classes from "./GalleryItem.module.css";
 import OptimizedPicture from "./OptimizedPicture";
 import type { GalleryImage } from "../utils/galleryImages";
 import { getLightboxSources, preloadImage } from "../utils/lightboxImages";
+import { getWorkInquiryUrl } from "../utils/links";
+import { formatDimensions, formatPrice } from "../utils/workText";
 
 interface GalleryItemProps {
   image: GalleryImage;
   index: number;
 }
 
-function formatNumber(num: number) {
-  return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-}
-
 export default function GalleryItem({ image, index }: GalleryItemProps) {
-  const { alt, title, artWidth, artHeight, unit, price, buyLink } = image;
+  const { id, alt, title, buyLink } = image;
   const { width, height, thumbnail, full } = image;
-  const hasDimensions = Boolean(artWidth && artHeight);
+  const dimensions = formatDimensions(image);
+  const price = formatPrice(image);
+  const inquiryLabel = price
+    ? "Demander cette œuvre"
+    : "Se renseigner sur cette œuvre";
 
   return (
     <article
@@ -55,24 +57,29 @@ export default function GalleryItem({ image, index }: GalleryItemProps) {
       </Item>
 
       {title && <h2 className={classes.title}>{title}</h2>}
-      {(hasDimensions || price) && (
+      {(dimensions || price) && (
         <div className={classes["dimensions-price"]}>
-          {hasDimensions && (
-            <p className={classes.dimensions}>
-              {artWidth} × {artHeight} {unit}
-            </p>
-          )}
-          {price && <p className={classes.price}>{formatNumber(price)} €</p>}
+          {dimensions && <p className={classes.dimensions}>{dimensions}</p>}
+          {price && <p className={classes.price}>{price}</p>}
         </div>
       )}
-      {buyLink && (
+      {buyLink ? (
         <a
           href={buyLink}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`Acheter sur Etsy : ${title ?? alt} (nouvel onglet)`}
           className="btn btn-dark mt-3 w-full"
         >
-          Acheter
+          Acheter sur Etsy
+        </a>
+      ) : (
+        <a
+          href={getWorkInquiryUrl(id)}
+          aria-label={`${inquiryLabel} : ${title ?? alt}`}
+          className={price ? "btn btn-dark mt-3 w-full" : classes.inquiry}
+        >
+          {inquiryLabel}
         </a>
       )}
     </article>

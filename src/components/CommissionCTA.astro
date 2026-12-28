@@ -1,10 +1,14 @@
+---
+import { COMMISSION_URL } from "../utils/links";
+---
+
 <section class="py-20 bg-accent text-accent-foreground">
   <div class="container mx-auto px-4 max-w-2xl text-center space-y-6">
-    <h2 class="text-4xl font-bold">Commander une œuvre</h2>
+    <h2 class="text-4xl font-bold">Commander une œuvre sur mesure</h2>
     <p class="text-lg">
       Vous avez un projet de peinture ou de gravure ? Écrivez-moi pour en
       parler.
     </p>
-    <a href="/contact/" class="btn btn-light">Me contacter</a>
+    <a href={COMMISSION_URL} class="btn btn-light">Me contacter</a>
   </div>
 </section>

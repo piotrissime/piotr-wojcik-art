@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import exhibition from "../assets/site/exhibition-london.jpg";
+import { COMMISSION_URL } from "../utils/links";
 ---
 
 <section
@@ -30,7 +31,9 @@ import exhibition from "../assets/site/exhibition-london.jpg";
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
         <a href="/galerie/" class="btn btn-light">Découvrir la galerie</a>
-        <a href="/contact/" class="btn btn-outline">Commander une œuvre</a>
+        <a href={COMMISSION_URL} class="btn btn-outline">
+          Commander une œuvre sur mesure
+        </a>
       </div>
     </div>
   </div>
