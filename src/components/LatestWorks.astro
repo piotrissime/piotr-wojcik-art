@@ -93,5 +93,11 @@ const works = await getGalleryImages(6);
     max-width: 100%;
     max-height: 100%;
     margin: auto auto 0;
+    transition: opacity 0.2s;
+  }
+
+  /* Same hover effect as in the gallery */
+  .picture:hover :global(img) {
+    opacity: 0.85;
   }
 </style>
